@@ -2,29 +2,21 @@ package Model;
 
 import Repository.Identifiable;
 
-public record Utilisateur() implements Identifiable<Long> {
-    private static Long id;
-    private static String nom;
-    private static String email;
+import java.util.Objects;
 
+public record Utilisateur(Long id, String nom, String email) implements Identifiable<Long> {
     @Override
     public Long getId() {
-        return 0L;
+        return id;
     }
 
     public Utilisateur {
-        if (nom.isEmpty() && !email.contains("@")){
-            throw new IllegalArgumentException("Le nom est vide et l'eamil n'est pas valide");
+        Objects.requireNonNull(id, "L'identifiant ne peut pas être nul.");
+        if (nom == null || nom.isBlank()) {
+            throw new IllegalArgumentException("Le nom ne peut pas être vide.");
+        }
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("L'adresse e-mail n'est pas valide.");
         }
     }
-
-    public static String nom() {
-        return nom;
-    }
-
-    public static String email() {
-        return email;
-    }
-
-
 }

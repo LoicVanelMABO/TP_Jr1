@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
-import Exception.KanbanException;
 
 public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repository<T, ID> {
     private final Map<ID, T> entities = new LinkedHashMap<>();

@@ -1,5 +1,6 @@
 package Model;
 
+import Exception.TransitionInvalideException;
 import Repository.Identifiable;
 
 import java.time.LocalDate;
@@ -55,7 +56,13 @@ public class Tache implements Identifiable<Long>, Comparable<Tache> {
     }
 
     public void changerStatut(Statut statut) {
-        this.statut = Objects.requireNonNull(statut, "Le statut ne peut pas être nul.");
+        Objects.requireNonNull(statut, "Le statut ne peut pas être nul.");
+        if ((this.statut == Statut.TERMINEE && statut == Statut.A_FAIRE)
+                || (this.statut == Statut.A_FAIRE && statut == Statut.TERMINEE)) {
+            throw new TransitionInvalideException(
+                    "Transition de " + this.statut + " vers " + statut + " interdite.");
+        }
+        this.statut = statut;
     }
 
     public Priorite getPriorite() {

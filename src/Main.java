@@ -1,3 +1,5 @@
+import Exception.TacheIntrouvableException;
+import Model.Priorite;
 import Model.Projet;
 import Model.Tache;
 import Model.Utilisateur;
@@ -20,5 +22,11 @@ void main() {
     Repository<Utilisateur, Long> utilisateurs = new InMemoryRepository<Utilisateur, Long>();
     Repository<Tache, Long> taches = new InMemoryRepository<Tache,Long>();
     Repository<Projet, Long> projets = new InMemoryRepository<Projet, Long>();
+
+    Long idTache = 1L;
+    taches.save(new Tache(idTache, "Préparer le projet", Priorite.MOYENNE));
+    Tache tache = taches.findById(idTache)
+            .orElseThrow(() -> new TacheIntrouvableException(idTache));
+    IO.println(tache);
 
 }
