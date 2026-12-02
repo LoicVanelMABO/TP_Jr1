@@ -2,6 +2,7 @@ package Model;
 
 import Repository.Identifiable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Projet implements Identifiable<Long> {
@@ -11,13 +12,13 @@ public class Projet implements Identifiable<Long> {
 
     @Override
     public Long getId() {
-        return 0L;
+        return id;
     }
 
     public Projet(Long id, String nom, List<Tache> taches) {
         this.id = id;
         this.nom = nom;
-        Taches = taches;
+        Taches = new ArrayList<>(taches);
     }
 
     public String getNom() {
@@ -25,12 +26,11 @@ public class Projet implements Identifiable<Long> {
     }
 
     public List<Tache> getTaches() {
-        return List.of((Tache) Taches);
+        return List.copyOf(Taches);
     }
 
     public void ajouterTache(Tache tache){
         for(Tache tach : Taches){
-            //if(tach.getId().equals(tache.getId())){
             if(tach.equals(tache)){
                 return;
             }
